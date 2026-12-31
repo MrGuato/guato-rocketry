@@ -63,7 +63,8 @@ JD is me, N is my son, and 1 is for our first test model. JD+N-1B follows [a vid
 
 ## What's on the site
 
-- JD-1 in 3D: turn it, take it apart and see what each part does, plus the loads it is designed for and the limits it won't fly past
+- All three rockets as 3D models you can turn
+- JD-1 taken apart to show what each part does, plus the loads it is designed for and the limits it won't fly past
 - A stability lab: change the fins, tube, motor or nose weight and watch the margin move. It's a learning tool, so weigh and balance the real rocket
 - A simulated flight on both motors, using measured thrust data from [ThrustCurve](https://www.thrustcurve.org/motors/Estes/E16)
 - A launch checklist for JD+N-1 and JD-1 that remembers what you've checked
