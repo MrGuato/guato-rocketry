@@ -6,6 +6,8 @@ export const site = {
   description:
     "A home rocketry project to understand aerospace work from the ground up and show my son how things work.",
   github: "https://github.com/MrGuato",
+  saberguard: "https://www.saberguard.tech",
+  pisentry: "https://pisentry.dev",
   bottleRocketVideo: "https://www.youtube.com/shorts/kgN3e4JDgQ0",
   safetyCode: "https://nar.org/ModelRocketSafetyCode",
 };
