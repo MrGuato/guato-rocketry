@@ -36,17 +36,6 @@
 
 <p align="center"><sub>A render from JD-1's CAD dimensions. Nothing is built or flown yet.</sub></p>
 
----
-
-```bash
-git clone https://github.com/MrGuato/guato-rocketry.git
-cd guato-rocketry
-npm install
-npm run dev
-```
-
-Open http://localhost:3000. Needs Node 22 or newer. There is no database, no tracking and no environment variable to set.
-
 ## Why this exists
 
 I work in aerospace security and infrastructure, and I do my best work alongside other teams, when I understand what they do and how my decisions affect their workflow. So I'm working through a small version of it at home: CAD, printed parts, test limits, inspections and a launch checklist. My son gets to see physics he can hold.
@@ -74,67 +63,12 @@ JD is me, N is my son, and 1 is for our first test model. JD+N-1B follows [a vid
 ## What's on the site
 
 - Every part of JD-1, the loads it is designed for and the limits it won't fly past
-- A stability lab: change the fins, tube, motor or nose weight and watch the margin move
+- A stability lab: change the fins, tube, motor or nose weight and watch the margin move. It's a learning tool, so check a real rocket on a scale
 - Seven habits from rocketry, each matched to security work
 - Four rocket activities for kids that need no motor
 - A build log
 
-## The stability model
-
-[`lib/stability.ts`](lib/stability.ts) finds the pressure center with the Barrowman equations and the balance point from a mass breakdown. At JD-1's real dimensions it matches the CAD model:
-
-| Motor | Mass | Balance point | Pressure center | Margin |
-| --- | --- | --- | --- | --- |
-| E16-4 | 427.7 g | 569 mm | 686 mm | 1.76 calibers |
-| F15-4 | 449.7 g | 582 mm | 686 mm | 1.58 calibers |
-
-Distances are from the nose tip. Glue and paint aren't included, and they move the balance point back by about 15 mm. The tests in [`lib/stability.test.ts`](lib/stability.test.ts) hold the model to those numbers. It is a learning tool, so check a real rocket on a scale.
-
-## Add a build log entry
-
-Create a file in `content/log`, for example `004-first-print.md`. The file name becomes the address.
-
-```md
----
-title: First parts off the printer
-date: 2027-01-20
-topic: Build
-summary: One sentence for the list page.
----
-
-Write the entry in Markdown.
-```
-
-The build stops and names the file if a field is missing.
-
-## Commands
-
-```bash
-npm run dev         # local server
-npm run lint        # ESLint
-npm run typecheck   # TypeScript
-npm test            # stability model tests
-npm run build       # production build
-```
-
-CI runs the last four on every push and pull request. Vercel deploys `main`.
-
-## What's in the repo
-
-```
-guato-rocketry/
-+-- app/                  Pages, one folder per route
-+-- components/           Shared UI, the logo and the stability lab
-+-- content/log/          Build log entries in Markdown
-+-- lib/program.ts        Progress, specs, parts, motors and limits
-+-- lib/lessons.ts        Rocketry and security lessons
-+-- lib/stability.ts      Stability model
-+-- public/brand/         Logo in black and in white
-+-- public/images/        Renders made from the CAD dimensions
-+-- .github/workflows/    CI
-```
-
-Built with Next.js, TypeScript and Tailwind CSS. Every page is static.
+Built with Next.js, TypeScript and Tailwind CSS, and hosted on Vercel.
 
 ## License
 
