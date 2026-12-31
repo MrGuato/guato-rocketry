@@ -16,7 +16,7 @@ export default function RocketsPage() {
   return (
     <>
       <PageHeader title="Rockets">
-        Three designs, none built yet. The two small ones are for practice, so the big one isn&apos;t where I make my first mistakes.
+        Three designs, none built yet. The two small ones cover the basics before JD-1 flies.
       </PageHeader>
       <div className="bg-paper text-ink">
         <div className="wrap grid gap-x-16 gap-y-12 py-16 md:grid-cols-12 md:py-24">

@@ -33,7 +33,7 @@ export const lessons: Lesson[] = [
   },
   {
     title: "Know what a rule costs someone",
-    rocket: "Weighing and balancing before every motor change is my own rule, and I'm the one who has to stop and do it.",
+    rocket: "Weighing and balancing at every motor change is my own rule, and I'm the one who has to stop and do it.",
     security: "Before I add a step to someone's day, I want to have watched them work. A control people can live with is one they will keep.",
   },
 ];

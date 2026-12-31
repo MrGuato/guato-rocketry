@@ -2,15 +2,17 @@ import Image, { type StaticImageData } from "next/image";
 import { ExplodedView } from "@/components/exploded-view";
 import { GateList } from "@/components/gate-list";
 import { Hero } from "@/components/hero";
+import { Lineup } from "@/components/lineup";
 import { LogList } from "@/components/log-list";
 import { ProfileKey, RocketProfile } from "@/components/rocket-profile";
 import { SpecList } from "@/components/spec-list";
-import { ButtonLink, Label } from "@/components/ui";
+import { ButtonLink, Label, TextLink } from "@/components/ui";
 import { getLog } from "@/lib/log";
 import { jd1Specs } from "@/lib/program";
+import { site } from "@/lib/site";
 import { defaults, stability } from "@/lib/stability";
-import padImage from "@/public/images/jd-1-launch-rod.webp";
 import noseImage from "@/public/images/nose-section.webp";
+import pairImage from "@/public/images/rocket-pair.webp";
 import tailImage from "@/public/images/tail-detail.webp";
 
 type Reason = { label: string; title: string; text: string; image: StaticImageData; alt: string; fit: string };
@@ -19,7 +21,7 @@ const reasons: Reason[] = [
   {
     label: "01 / Learn",
     title: "Physics with a number on it",
-    text: "Where it balances, how fast it leaves the rod and how hard the cord pulls when the parachute opens. JD-1 has a figure for each, and I'm learning what they mean.",
+    text: "Where it balances, how fast it leaves the rod and how hard the cord pulls when the parachute opens. JD-1 has a figure for each.",
     image: noseImage,
     alt: "Cutaway of the JD-1 nose cone, hollow at the base and solid at the tip.",
     fit: "object-cover",
@@ -27,7 +29,7 @@ const reasons: Reason[] = [
   {
     label: "02 / Grow",
     title: "A better teammate",
-    text: "A security control changes how someone else works. Designing, testing and checking my own hardware shows me what that costs them.",
+    text: "A security control changes how someone else works. Designing, testing and checking my own hardware helps me see what that costs them.",
     image: tailImage,
     alt: "The tail of JD-1 with four red fins, a navy tail can and a screw-on motor retainer.",
     fit: "object-cover",
@@ -35,25 +37,10 @@ const reasons: Reason[] = [
   {
     label: "03 / Share",
     title: "Something for my son to hold",
-    text: "A rocket he can balance on a ruler, with a nose heavy enough to make him ask why. JD+N-1, the smaller one, is named for both of us.",
-    image: padImage,
-    alt: "Rendering of JD-1 on its launch rod against a clear sky.",
-    fit: "object-cover object-[42%_50%]",
-  },
-];
-
-const sources = [
-  {
-    title: "AI models",
-    text: "They help me with the CAD, walk me through the math and explain the words I don't know. They can be wrong, so an experienced flyer checks the rocket and the numbers before JD-1 flies.",
-  },
-  {
-    title: "YouTube",
-    text: "I like to watch someone build a thing before I try it. JD+N-1B, our vinegar bottle rocket, follows a video by Science with Dee.",
-  },
-  {
-    title: "The safety code and a club",
-    text: "The model rocket safety code sets the rules. JD-1 only flies at a club launch, around people who have done this for years.",
+    text: "A rocket he can balance on a ruler, with a nose heavy enough to make him ask why. JD+N-1 is named for both of us.",
+    image: pairImage,
+    alt: "Rendering of JD-1 next to JD+N-1, which is less than half its height.",
+    fit: "object-contain bg-mist py-6",
   },
 ];
 
@@ -93,18 +80,17 @@ export default async function HomePage() {
 
       <section className="band bg-navy">
         <div className="wrap">
-          <Label>How I&apos;m learning</Label>
-          <h2 className="mt-5 max-w-3xl text-heading">I&apos;m a beginner, and I ask a lot of questions</h2>
-          <ul className="mt-12 grid gap-x-12 md:grid-cols-3">
-            {sources.map(({ title, text }) => (
-              <li key={title} className="border-t border-current/40 py-6">
-                <h3 className="text-title font-medium">{title}</h3>
-                <p className="mt-3 max-w-md">{text}</p>
-              </li>
-            ))}
-          </ul>
+          <Label>How I work</Label>
+          <h2 className="mt-5 max-w-3xl text-heading">Self-taught, with an outside inspection before launch</h2>
+          <p className="mt-6 max-w-2xl text-lg">
+            I use AI models for help with the CAD and the math, and YouTube to see how other people build. I follow
+            the <TextLink href={site.safetyCode}>NAR safety code</TextLink>, and an experienced flyer will inspect{" "}
+            <span className="whitespace-nowrap">JD-1</span> before its first launch.
+          </p>
         </div>
       </section>
+
+      <Lineup />
 
       <section className="band bg-paper text-ink">
         <div className="wrap">
@@ -114,7 +100,7 @@ export default async function HomePage() {
               <h2 className="mt-5 text-heading">Eleven printed pieces on a cardboard airframe</h2>
             </div>
             <p className="max-w-md self-end text-lg text-soft-light lg:col-span-4">
-              My first real project, and it will be my first time 3D printing. The nose, fins and tail will come off a home printer. The tubes, motor and parachute are off-the-shelf parts.
+              The nose, fins and tail will come off a home printer. The tubes, motor and parachute are off-the-shelf parts.
             </p>
           </div>
           <div className="my-14 md:my-20">
@@ -132,10 +118,10 @@ export default async function HomePage() {
       <section className="band bg-ink">
         <div className="wrap">
           <Label>Stability</Label>
-          <h2 className="mt-5 max-w-3xl text-heading">Heavy nose, big fins, straight flight</h2>
+          <h2 className="mt-5 max-w-3xl text-heading">A heavy nose and big fins to keep it pointing forward</h2>
           <p className="mt-6 max-w-2xl text-lg text-soft-dark">
             A rocket flies straight when it balances ahead of the point where air pushes on it. The gap between the two,
-            measured in body widths, is the margin. JD-1 needs at least 1.
+            measured in body widths, is the margin. JD-1 needs at least 1. These figures are from the CAD model with the E16-4, before glue and paint.
           </p>
           <div className="my-12 md:my-16">
             <RocketProfile result={current} finSpan={defaults.finSpan} tubeLength={defaults.tubeLength} />

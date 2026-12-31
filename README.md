@@ -9,7 +9,7 @@
 <h1 align="center">Guato Rocketry</h1>
 
 <p align="center">
-  A beginner's rocketry project to learn how engineers think, get better at aerospace security<br>
+  A home rocketry project to understand aerospace work from the ground up<br>
   and show my son how things work.
 </p>
 
@@ -44,9 +44,9 @@ Everything here is about my own hobby rockets. It says nothing about my employer
 
 This is unguided hobby rocketry with commercial motors, inside the [NAR model rocket safety code](https://nar.org/ModelRocketSafetyCode).
 
-## How I'm learning
+## How I work
 
-I'm new to rockets, and I'm teaching myself with AI models and YouTube. The models help me with the CAD and walk me through the math. They can be wrong, so an experienced flyer checks JD-1 and its numbers before it goes near a pad.
+I'm self-taught: AI models help with the CAD and the math, and YouTube shows me how other people build. I follow the NAR safety code, and an experienced flyer will inspect JD-1 before its first launch.
 
 ## The rockets
 

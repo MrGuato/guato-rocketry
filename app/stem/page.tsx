@@ -47,7 +47,7 @@ export default function StemPage() {
   return (
     <>
       <PageHeader title="STEM at home">
-        I&apos;m learning this alongside my son, so everything here has to make sense to a kid and be safe for one.
+        I&apos;m doing this with my son, so everything here has to make sense to a kid and be safe for one.
       </PageHeader>
 
       <section className="band bg-mist text-ink">

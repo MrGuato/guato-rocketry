@@ -1,76 +1,41 @@
-import Image, { type StaticImageData } from "next/image";
-import bottleImage from "@/public/images/lineup-jdn-1b.webp";
-import testImage from "@/public/images/lineup-jdn-1.webp";
-import skyImage from "@/public/images/sky.webp";
-import mainImage from "@/public/images/lineup-jd-1.webp";
+import { getImageProps } from "next/image";
+import tallImage from "@/public/images/hero-tall.webp";
+import wideImage from "@/public/images/hero-wide.webp";
 import { ButtonLink } from "./ui";
 
-type Rocket = { name: string; note: string; image: StaticImageData; alt: string; height: string };
-
-const lineup: Rocket[] = [
-  {
-    name: "JD+N-1B",
-    note: "Vinegar and baking soda",
-    image: bottleImage,
-    alt: "JD+N-1B, a plastic bottle rocket standing on three pencils.",
-    height: "h-[55.3%]",
-  },
-  {
-    name: "JD+N-1",
-    note: "Our first motor",
-    image: testImage,
-    alt: "JD+N-1, a small gift-wrap tube rocket with red foam board fins.",
-    height: "h-[46%]",
-  },
-  {
-    name: "JD-1",
-    note: "The big one",
-    image: mainImage,
-    alt: "JD-1, the tallest of the three, with a green nose and red fins.",
-    height: "h-full",
-  },
-];
+const alt = "Rendering of JD-1, a white rocket with red fins and a green nose, on a launch rod against a clear blue sky.";
 
 export function Hero() {
+  const { props: wide } = getImageProps({ src: wideImage, alt, unoptimized: true });
+  const { props: tall } = getImageProps({ src: tallImage, alt, unoptimized: true, loading: "eager", fetchPriority: "high" });
+
   return (
     <section>
-      <div className="relative isolate bg-sky text-ink">
-        <Image src={skyImage} alt="" fill priority unoptimized className="-z-10 object-cover object-bottom" />
-        <div className="wrap grid gap-x-12 gap-y-14 pt-12 md:pt-16 lg:grid-cols-12">
-          <div className="lg:col-span-6 lg:self-center lg:pb-16">
-            <h1 className="text-hero">Learning rockets from the ground up</h1>
-            <p className="mt-6 max-w-lg text-xl leading-snug">
-              I work in aerospace security and infrastructure, and I&apos;m new to this. I&apos;m teaching myself with AI
-              models and YouTube, to understand what it takes to build something and to show my son how things work.
+      <div className="relative isolate bg-sky-deep">
+        <picture>
+          <source media="(min-width: 64rem)" srcSet={wide.src} />
+          <img {...tall} alt={alt} className="absolute inset-0 -z-10 size-full object-cover object-bottom lg:object-[100%_80%]" />
+        </picture>
+        <div className="wrap flex min-h-[46rem] flex-col gap-6 pt-10 pb-10 md:min-h-[70rem] lg:min-h-[max(38rem,min(64rem,calc(100svh-9rem)))] lg:justify-between lg:pt-14 lg:pb-14">
+          <h1 className="text-display">
+            Guato <br />
+            Rocketry
+          </h1>
+          <div>
+            <p className="max-w-md text-xl md:max-w-xl lg:max-w-md leading-snug">
+              I work in aerospace security and infrastructure. I&apos;m taking small rockets from CAD to the launch pad, to
+              understand the work from the ground up and show my son how things work.
             </p>
-            <div className="mt-9">
-              <ButtonLink href="/rockets" tone="dark">
-                Meet the rockets
-              </ButtonLink>
+            <div className="mt-8 hidden lg:block">
+              <ButtonLink href="/rockets">Meet the rockets</ButtonLink>
             </div>
           </div>
-          <div className="grid h-[22rem] grid-cols-3 grid-rows-1 items-end sm:h-[30rem] lg:col-span-6 lg:h-[36rem]">
-            {lineup.map(({ name, image, alt, height }) => (
-              <Image key={name} src={image} alt={alt} priority sizes="20vw" className={`mx-auto w-auto ${height}`} />
-            ))}
-          </div>
         </div>
       </div>
-      <div className="bg-ink">
-        <div className="wrap grid gap-x-12 gap-y-6 py-6 lg:grid-cols-12">
-          <ul className="grid grid-cols-3 text-center lg:order-last lg:col-span-6">
-            {lineup.map(({ name, note }) => (
-              <li key={name} className="px-1">
-                <p className="font-display text-lg font-medium">{name}</p>
-                <p className="mt-1 text-sm text-soft-dark">{note}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="font-mono text-label text-soft-dark lg:col-span-6 lg:self-center">
-            Renderings at about the same scale. None of them are built yet.
-          </p>
-        </div>
-      </div>
+      <p className="wrap flex flex-wrap justify-between gap-x-8 gap-y-1 py-4 font-mono text-label text-soft-dark">
+        <span>JD-1 on its launch rod</span>
+        <span>Rendered from the CAD dimensions. Not built or flown yet.</span>
+      </p>
     </section>
   );
 }
