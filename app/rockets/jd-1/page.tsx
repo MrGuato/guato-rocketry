@@ -19,7 +19,7 @@ export default function Jd1Page() {
   return (
     <>
       <PageHeader title="JD-1">
-        A 66 mm mid-power rocket with printed parts and a 610 mm parachute. The design is done. Nothing is printed yet.
+        A 66 mm mid-power rocket with printed parts, designed with help from AI models. Nothing is printed yet, and an experienced flyer still has to check it.
       </PageHeader>
       <Image
         src={sideImage}

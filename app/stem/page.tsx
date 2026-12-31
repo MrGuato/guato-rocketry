@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Label, PageHeader, TextLink } from "@/components/ui";
 import { site } from "@/lib/site";
+import bottleImage from "@/public/images/jdn-1b.webp";
 
 export const metadata: Metadata = {
   title: "STEM at home",
@@ -21,17 +23,19 @@ const activities = [
     question: "What did the fins do?",
   },
   {
-    title: "Vinegar and baking soda bottle rocket",
-    needs: "A small plastic bottle, a cork, vinegar, baking soda, safety glasses",
-    steps: "Outside, with glasses on and everyone else well back. An adult drops in the baking soda wrapped in a tissue, pushes the cork in loosely, sets the bottle down on its cork and steps back.",
-    question: "The gas goes down. Where does the bottle go?",
-  },
-  {
     title: "Paint the next rocket",
     needs: "Paper, crayons, a printed outline of the rocket",
     steps: "Draw a paint scheme and give each color a reason. JD-1 has sky blue for Guatemala and red for the United States.",
     question: "Could you still spot it in tall grass?",
   },
+];
+
+const bottleSteps = [
+  { who: "Together", text: "Turn a clean plastic bottle upside down and tape three pencils around it as legs. The neck has to clear the ground." },
+  { who: "He does", text: "Roll a sheet of paper into a cone, tape it on as the nose and color the rocket in." },
+  { who: "Together", text: "Take it outside, put on safety glasses and wrap some baking soda in a piece of paper towel. The wrap slows the start." },
+  { who: "I do", text: "Pour in the vinegar, push in the packet, fit the cork loosely, stand it on its legs and step back." },
+  { who: "He does", text: "Count down from well back, and never lean over the bottle." },
 ];
 
 const roles = [
@@ -43,12 +47,47 @@ export default function StemPage() {
   return (
     <>
       <PageHeader title="STEM at home">
-        I&apos;m doing this with my son, so everything here has to make sense to a kid and be safe for one.
+        I&apos;m learning this alongside my son, so everything here has to make sense to a kid and be safe for one.
       </PageHeader>
+
+      <section className="band bg-mist text-ink">
+        <div className="wrap grid gap-x-16 gap-y-12 md:grid-cols-12">
+          <div className="md:col-span-4 md:self-center">
+            <Image
+              src={bottleImage}
+              alt="Rendering of JD+N-1B, an upside-down plastic bottle with a green paper cone nose, three pencil legs and a cork at the bottom."
+              sizes="(min-width: 48rem) 20vw, 50vw"
+              className="mx-auto max-h-[34rem] w-auto"
+              priority
+            />
+          </div>
+          <div className="md:col-span-8">
+            <Label>JD+N-1B</Label>
+            <h2 className="mt-5 text-heading">Our vinegar bottle rocket</h2>
+            <p className="mt-5 max-w-prose text-lg text-soft-light">
+              Vinegar and baking soda make gas. It builds up until the cork pops, the gas rushes down and the bottle goes up.
+              We&apos;re following <TextLink href={site.bottleRocketVideo}>a video by Science with Dee</TextLink>, with a few
+              rules of our own.
+            </p>
+            <ol className="mt-10 border-t border-ink/30">
+              {bottleSteps.map(({ who, text }) => (
+                <li key={text} className="grid gap-x-8 gap-y-1 border-b border-ink/30 py-4 sm:grid-cols-[7rem_1fr]">
+                  <span className="font-mono text-label sm:pt-1">{who}</span>
+                  <p className="max-w-prose">{text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 max-w-prose font-medium">
+              Plastic only, never glass. If the cork doesn&apos;t pop, everyone stays back until the fizzing stops. Then I
+              point it away from faces and ease the cork out.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="band bg-paper text-ink">
         <div className="wrap">
-          <h2 className="max-w-3xl text-heading">Four things to try without a motor</h2>
+          <h2 className="max-w-3xl text-heading">Three more to try without a motor</h2>
           <ul className="mt-14 border-t border-rule-light">
             {activities.map(({ title, needs, steps, question }) => (
               <li key={title} className="grid gap-x-10 gap-y-5 border-b border-rule-light py-9 lg:grid-cols-12">

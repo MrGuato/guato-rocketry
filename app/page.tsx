@@ -19,15 +19,15 @@ const reasons: Reason[] = [
   {
     label: "01 / Learn",
     title: "Physics with a number on it",
-    text: "Where it balances, how fast it leaves the rod and how hard the cord pulls when the parachute opens. JD-1 has a figure for each.",
+    text: "Where it balances, how fast it leaves the rod and how hard the cord pulls when the parachute opens. JD-1 has a figure for each, and I'm learning what they mean.",
     image: noseImage,
     alt: "Cutaway of the JD-1 nose cone, hollow at the base and solid at the tip.",
     fit: "object-cover",
   },
   {
     label: "02 / Grow",
-    title: "Habits I can use at work",
-    text: "Write the limits down before launch day. Test the part that can't fail. Check everything again after a change.",
+    title: "A better teammate",
+    text: "A security control changes how someone else works. Designing, testing and checking my own hardware shows me what that costs them.",
     image: tailImage,
     alt: "The tail of JD-1 with four red fins, a navy tail can and a screw-on motor retainer.",
     fit: "object-cover",
@@ -39,6 +39,21 @@ const reasons: Reason[] = [
     image: pairImage,
     alt: "Rendering of JD-1 next to JD+N-1, which is less than half its height.",
     fit: "object-contain bg-mist py-6",
+  },
+];
+
+const sources = [
+  {
+    title: "AI models",
+    text: "They help me with the CAD, walk me through the math and explain the words I don't know. They can be wrong, so an experienced flyer checks the rocket and the numbers before JD-1 flies.",
+  },
+  {
+    title: "YouTube",
+    text: "I like to watch someone build a thing before I try it. JD+N-1B, our vinegar bottle rocket, follows a video by Science with Dee.",
+  },
+  {
+    title: "The safety code and a club",
+    text: "The model rocket safety code sets the rules. JD-1 only flies at a club launch, around people who have done this for years.",
   },
 ];
 
@@ -56,8 +71,7 @@ export default async function HomePage() {
             Rocketry
           </h1>
           <p className="max-w-lg text-xl leading-snug text-soft-dark lg:col-span-4">
-            I work in aerospace security. I&apos;m learning to build and fly small rockets so I can think more like the
-            engineers I work with, and show my son how things work.
+            I work in aerospace security and infrastructure, and I&apos;m new to rockets. I&apos;m teaching myself with AI models and YouTube, to understand the work from the ground up and show my son how things work.
           </p>
         </div>
         <figure className="wrap">
@@ -78,7 +92,7 @@ export default async function HomePage() {
       <section className="band bg-ink">
         <div className="wrap">
           <h2 className="max-w-4xl text-heading">
-            I protect systems that engineers build. I wanted to know what building feels like.
+            My decisions land on the people who build things. I want to know what that feels like.
           </h2>
           <ul className="mt-14 grid gap-x-6 gap-y-12 md:mt-20 lg:grid-cols-3">
             {reasons.map(({ label, title, text, image, alt, fit }) => (
@@ -94,6 +108,21 @@ export default async function HomePage() {
                   <h3 className="mt-4 text-title font-medium">{title}</h3>
                   <p className="mt-3 max-w-md text-soft-dark">{text}</p>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="band bg-navy">
+        <div className="wrap">
+          <Label>How I&apos;m learning</Label>
+          <h2 className="mt-5 max-w-3xl text-heading">I&apos;m a beginner, and I ask a lot of questions</h2>
+          <ul className="mt-12 grid gap-x-12 md:grid-cols-3">
+            {sources.map(({ title, text }) => (
+              <li key={title} className="border-t border-current/40 py-6">
+                <h3 className="text-title font-medium">{title}</h3>
+                <p className="mt-3 max-w-md">{text}</p>
               </li>
             ))}
           </ul>
@@ -136,7 +165,7 @@ export default async function HomePage() {
           </div>
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
             <ProfileKey result={current} />
-                        <div>
+            <div>
               <ButtonLink href="/engineering">Change the design yourself</ButtonLink>
             </div>
           </div>

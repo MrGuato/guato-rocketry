@@ -100,6 +100,13 @@ export const launchLimits = [
   { rule: "Liftoff weight", mine: "475 g on the E16-4, 500 g on the F15-4", code: "No more than 1,500 g" },
 ];
 
+export const jdn1bSpecs: Spec[] = [
+  { label: "Body", value: "Plastic bottle", note: "Clean, empty and never glass" },
+  { label: "Nose", value: "Paper cone", note: "Taped to the base of the bottle" },
+  { label: "Legs", value: "Three pencils", note: "They hold the cork off the ground" },
+  { label: "Push", value: "Vinegar and soda", note: "The gas builds until the cork pops" },
+];
+
 export const jdn1Specs: Spec[] = [
   { label: "Body", value: "12 in", note: "Gift-wrap tube, 1.6 in across" },
   { label: "Nose", value: "Card and clay", note: "At least 0.55 oz, for balance" },

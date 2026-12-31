@@ -12,7 +12,7 @@ export default function EngineeringPage() {
   return (
     <>
       <PageHeader title="Engineering">
-        An interactive model of JD-1&apos;s stability, and six habits from rocketry that I want to bring to security work.
+        The parts I&apos;m still learning: what keeps JD-1 pointing forward, and seven habits I want to bring back to security work.
       </PageHeader>
 
       <section aria-labelledby="lab-title" className="pb-24 md:pb-32">
@@ -24,7 +24,7 @@ export default function EngineeringPage() {
           <StabilityLab />
           <div className="mt-10 grid gap-x-16 gap-y-6 text-soft-dark md:grid-cols-2">
             <p className="max-w-prose">
-              The pressure center comes from the Barrowman equations. One caliber is one body width, 66 mm. Distances are
+              I built this to understand stability, with help from AI models. The pressure center comes from the Barrowman equations. One caliber is one body width, 66 mm. Distances are
               measured from the nose tip.
             </p>
             <p className="max-w-prose">
@@ -40,7 +40,7 @@ export default function EngineeringPage() {
         <div className="wrap">
           <h2 className="max-w-4xl text-heading">What JD-1 teaches me about security</h2>
           <p className="mt-6 max-w-2xl text-lg text-soft-light">
-            Aerospace security goes better when I understand why an engineer is protective of a limit or a test. These six habits come from designing JD-1 and planning its flights.
+            I do my best security work alongside other teams, when I know how a decision of mine changes their day. Doing a small version of the work myself helps with that. These seven habits come from designing JD-1 and planning its flights.
           </p>
           <ol className="mt-14 border-t border-rule-light">
             {lessons.map(({ title, rocket, security }) => (

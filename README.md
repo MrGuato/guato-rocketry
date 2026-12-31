@@ -9,7 +9,7 @@
 <h1 align="center">Guato Rocketry</h1>
 
 <p align="center">
-  A home rocketry project to learn how engineers think, get better at aerospace security,<br>
+  A beginner's rocketry project to learn how engineers think, get better at aerospace security<br>
   and show my son how things work.
 </p>
 
@@ -49,27 +49,33 @@ Open http://localhost:3000. Needs Node 22 or newer. There is no database, no tra
 
 ## Why this exists
 
-I work in security, next to people who design and test hardware. I wanted to know what that work feels like, so I'm building rockets at home and writing down what I decide and what goes wrong. My son gets to see physics he can hold.
+I work in aerospace security and infrastructure, and I do my best work alongside other teams, when I understand what they do and how my decisions affect their workflow. So I'm working through a small version of it at home: CAD, printed parts, test limits, inspections and a launch checklist. My son gets to see physics he can hold.
+
+Everything here is about my own hobby rockets. It says nothing about my employer's work, systems or security controls.
 
 This is unguided hobby rocketry with commercial motors, inside the [NAR model rocket safety code](https://nar.org/ModelRocketSafetyCode).
 
+## How I'm learning
+
+I'm new to rockets, and I'm teaching myself with AI models and YouTube. The models help me with the CAD and walk me through the math. They can be wrong, so an experienced flyer checks JD-1 and its numbers before it goes near a pad.
+
 ## The rockets
 
-| | JD+N-1 | JD-1 |
-| --- | --- | --- |
-| Job | First test model | First real build |
-| Body | 12 in gift-wrap tube | 640 mm of 66 mm cardboard tube |
-| Printed parts | None | 11 pieces, PETG |
-| First motor | Estes B6-2 | Estes E16-4 |
-| Status | Next to build | Designed, not printed |
+| | JD+N-1B | JD+N-1 | JD-1 |
+| --- | --- | --- | --- |
+| Job | Build with my son | First test model | First mid-power build |
+| Body | Plastic bottle | 12 in gift-wrap tube | 640 mm of 66 mm cardboard tube |
+| Printed parts | None | None | 11 pieces, PETG |
+| Power | Vinegar and baking soda | Estes B6-2 | Estes E16-4 |
+| Status | Planned | Next to build | Designed, not printed |
 
-JD is me, N is my son, and 1 is for the first one.
+JD is me, N is my son, and 1 is for our first test model. JD+N-1B follows [a video by Science with Dee](https://www.youtube.com/shorts/kgN3e4JDgQ0).
 
 ## What's on the site
 
 - Every part of JD-1, the loads it is designed for and the limits it won't fly past
 - A stability lab: change the fins, tube, motor or nose weight and watch the margin move
-- Six habits from rocketry, each matched to security work
+- Seven habits from rocketry, each matched to security work
 - Four rocket activities for kids that need no motor
 - A build log
 

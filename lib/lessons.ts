@@ -31,4 +31,9 @@ export const lessons: Lesson[] = [
     rocket: "After every good flight, check the fins, tail, cap and cord for cracks before it goes up again.",
     security: "Review the change that went fine. That is where you find the near miss.",
   },
+  {
+    title: "Know what a rule costs someone",
+    rocket: "Weighing and balancing before every motor change is my own rule, and I'm the one who has to stop and do it.",
+    security: "Before I add a step to someone's day, I want to have watched them work. A control people can live with is one they will keep.",
+  },
 ];
