@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { ExplodedView } from "@/components/exploded-view";
 import { GateList } from "@/components/gate-list";
+import { Hero } from "@/components/hero";
 import { LogList } from "@/components/log-list";
 import { ProfileKey, RocketProfile } from "@/components/rocket-profile";
 import { SpecList } from "@/components/spec-list";
@@ -10,7 +11,6 @@ import { jd1Specs } from "@/lib/program";
 import { defaults, stability } from "@/lib/stability";
 import padImage from "@/public/images/jd-1-launch-rod.webp";
 import noseImage from "@/public/images/nose-section.webp";
-import pairImage from "@/public/images/rocket-pair.webp";
 import tailImage from "@/public/images/tail-detail.webp";
 
 type Reason = { label: string; title: string; text: string; image: StaticImageData; alt: string; fit: string };
@@ -36,9 +36,9 @@ const reasons: Reason[] = [
     label: "03 / Share",
     title: "Something for my son to hold",
     text: "A rocket he can balance on a ruler, with a nose heavy enough to make him ask why. JD+N-1, the smaller one, is named for both of us.",
-    image: pairImage,
-    alt: "Rendering of JD-1 next to JD+N-1, which is less than half its height.",
-    fit: "object-contain bg-mist py-6",
+    image: padImage,
+    alt: "Rendering of JD-1 on its launch rod against a clear sky.",
+    fit: "object-cover object-[42%_50%]",
   },
 ];
 
@@ -64,30 +64,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="bg-ink">
-        <div className="wrap grid items-end gap-x-12 gap-y-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-12">
-          <h1 className="text-display lg:col-span-8">
-            Guato <br />
-            Rocketry
-          </h1>
-          <p className="max-w-lg text-xl leading-snug text-soft-dark lg:col-span-4">
-            I work in aerospace security and infrastructure, and I&apos;m new to rockets. I&apos;m teaching myself with AI models and YouTube, to understand the work from the ground up and show my son how things work.
-          </p>
-        </div>
-        <figure className="wrap">
-          <Image
-            src={padImage}
-            alt="Rendering of JD-1, a white rocket with red fins, sky blue bands and a green nose, on a launch rod against a clear sky."
-            priority
-            sizes="(min-width: 90rem) 84rem, 100vw"
-            className="aspect-square w-full object-cover object-[42%_50%] sm:aspect-[15/7]"
-          />
-          <figcaption className="flex flex-wrap justify-between gap-x-8 gap-y-1 py-4 font-mono text-label text-soft-dark">
-            <span>JD-1 on its launch rod</span>
-            <span>Rendered from the CAD dimensions. Not built or flown yet.</span>
-          </figcaption>
-        </figure>
-      </section>
+      <Hero />
 
       <section className="band bg-ink">
         <div className="wrap">

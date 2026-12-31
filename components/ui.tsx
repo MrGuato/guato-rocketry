@@ -44,11 +44,9 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
 
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <header className="wrap grid items-end gap-x-12 gap-y-8 pt-12 pb-14 md:pt-20 md:pb-20 lg:grid-cols-12">
-      <h1 className="text-display lg:col-span-7">{title}</h1>
-      <p className="max-w-xl text-xl leading-snug text-soft-dark lg:col-span-5 xl:col-span-4 xl:col-start-9">
-        {children}
-      </p>
+    <header className="wrap pt-10 pb-12 md:pt-14 md:pb-16">
+      <h1 className="text-hero">{title}</h1>
+      <p className="mt-5 max-w-2xl text-xl leading-snug text-soft-dark">{children}</p>
     </header>
   );
 }
