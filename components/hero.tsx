@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import tallImage from "@/public/images/hero-tall.webp";
+import ultrawideImage from "@/public/images/hero-ultrawide.webp";
 import wideImage from "@/public/images/hero-wide.webp";
 import { ButtonLink } from "./ui";
 
@@ -7,14 +8,16 @@ const alt = "Rendering of JD-1, a white rocket with red fins and a green nose, o
 
 export function Hero() {
   const { props: wide } = getImageProps({ src: wideImage, alt, unoptimized: true });
+  const { props: ultrawide } = getImageProps({ src: ultrawideImage, alt, unoptimized: true });
   const { props: tall } = getImageProps({ src: tallImage, alt, unoptimized: true, loading: "eager", fetchPriority: "high" });
 
   return (
     <section>
       <div className="relative isolate bg-sky-deep">
         <picture>
+          <source media="(min-width: 64rem) and (min-aspect-ratio: 2/1)" srcSet={ultrawide.src} />
           <source media="(min-width: 64rem)" srcSet={wide.src} />
-          <img {...tall} alt={alt} className="absolute inset-0 -z-10 size-full object-cover object-bottom lg:object-[100%_80%]" />
+          <img {...tall} alt={alt} className="absolute inset-0 -z-10 size-full object-cover object-bottom lg:object-[100%_80%] [@media(min-width:64rem)_and_(min-aspect-ratio:2/1)]:object-[58%_75%]" />
         </picture>
         <div className="wrap flex min-h-[46rem] flex-col gap-6 pt-10 pb-10 md:min-h-[70rem] lg:min-h-[max(38rem,min(64rem,calc(100svh-9rem)))] lg:justify-between lg:pt-14 lg:pb-14">
           <h1 className="text-display">
