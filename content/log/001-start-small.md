@@ -2,7 +2,7 @@
 title: Two rockets, starting with the cheap one
 date: 2026-12-31
 topic: Planning
-summary: I want to fly a rocket I built myself. The first one will be made of a gift-wrap tube and foam board.
+summary: I want to fly a rocket I built myself. The first one with a motor will be made of a gift-wrap tube and foam board.
 ---
 
 The goal is a mid-power rocket with parts I print at home. JD-1 will be the first, and I want the launch routine practiced on something cheaper before I fly it.

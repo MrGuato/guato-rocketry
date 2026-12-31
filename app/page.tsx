@@ -4,13 +4,8 @@ import { GateList } from "@/components/gate-list";
 import { Hero } from "@/components/hero";
 import { Lineup } from "@/components/lineup";
 import { LogList } from "@/components/log-list";
-import { ProfileKey, RocketProfile } from "@/components/rocket-profile";
-import { SpecList } from "@/components/spec-list";
-import { ButtonLink, Label, TextLink } from "@/components/ui";
+import { ButtonLink, Label } from "@/components/ui";
 import { getLog } from "@/lib/log";
-import { jd1Specs } from "@/lib/program";
-import { site } from "@/lib/site";
-import { defaults, stability } from "@/lib/stability";
 import noseImage from "@/public/images/nose-section.webp";
 import pairImage from "@/public/images/rocket-pair.webp";
 import tailImage from "@/public/images/tail-detail.webp";
@@ -44,8 +39,6 @@ const reasons: Reason[] = [
   },
 ];
 
-const current = stability(defaults);
-
 export default async function HomePage() {
   const entries = (await getLog()).slice(0, 3);
 
@@ -78,67 +71,26 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="band bg-navy">
-        <div className="wrap">
-          <Label>How I work</Label>
-          <h2 className="mt-5 max-w-3xl text-heading">Self-taught, with an outside inspection before launch</h2>
-          <p className="mt-6 max-w-2xl text-lg">
-            I use AI models for help with the CAD and the math, and YouTube to see how other people build. I follow
-            the <TextLink href={site.safetyCode}>NAR safety code</TextLink>, and an experienced flyer will inspect{" "}
-            <span className="whitespace-nowrap">JD-1</span> before its first launch.
-          </p>
-        </div>
-      </section>
-
       <Lineup />
 
-      <section className="band bg-paper text-ink">
-        <div className="wrap">
-          <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+      <section className="bg-paper text-ink">
+        <ExplodedView>
+          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+            <div className="max-w-3xl">
               <Label>JD-1</Label>
               <h2 className="mt-5 text-heading">Eleven printed pieces on a cardboard airframe</h2>
             </div>
-            <p className="max-w-md self-end text-lg text-soft-light lg:col-span-4">
-              The nose, fins and tail will come off a home printer. The tubes, motor and parachute are off-the-shelf parts.
-            </p>
-          </div>
-          <div className="my-14 md:my-20">
-            <ExplodedView />
-          </div>
-          <SpecList specs={jd1Specs} />
-          <div className="mt-10">
             <ButtonLink href="/rockets/jd-1" tone="dark">
-              See every part
+              Turn it around in 3D
             </ButtonLink>
           </div>
-        </div>
-      </section>
-
-      <section className="band bg-ink">
-        <div className="wrap">
-          <Label>Stability</Label>
-          <h2 className="mt-5 max-w-3xl text-heading">A heavy nose and big fins to keep it pointing forward</h2>
-          <p className="mt-6 max-w-2xl text-lg text-soft-dark">
-            A rocket flies straight when it balances ahead of the point where air pushes on it. The gap between the two,
-            measured in body widths, is the margin. JD-1 needs at least 1. These figures are from the CAD model with the E16-4, before glue and paint.
-          </p>
-          <div className="my-12 md:my-16">
-            <RocketProfile result={current} finSpan={defaults.finSpan} tubeLength={defaults.tubeLength} />
-          </div>
-          <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
-            <ProfileKey result={current} />
-            <div>
-              <ButtonLink href="/engineering">Change the design yourself</ButtonLink>
-            </div>
-          </div>
-        </div>
+        </ExplodedView>
       </section>
 
       <section className="band bg-paper text-ink">
         <div className="wrap">
           <Label>Where it stands</Label>
-          <h2 className="mt-5 mb-12 max-w-3xl text-heading">Seven steps, and none get skipped</h2>
+          <h2 className="mt-5 mb-12 max-w-3xl text-heading">Eight steps, and none get skipped</h2>
           <GateList />
         </div>
       </section>

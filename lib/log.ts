@@ -8,6 +8,7 @@ export type LogEntry = {
   date: string;
   summary: string;
   topic: string;
+  photo?: { src: string; alt: string };
   body: string;
 };
 
@@ -20,6 +21,7 @@ function parse(file: string, source: string): LogEntry {
   for (const key of required) {
     if (!data[key]) throw new Error(`content/log/${file} is missing "${key}"`);
   }
+  if (data.photo && !data.photoAlt) throw new Error(`content/log/${file} has a photo but no "photoAlt"`);
   const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date);
   return {
     slug: file.replace(/\.md$/, ""),
@@ -27,6 +29,7 @@ function parse(file: string, source: string): LogEntry {
     date,
     summary: data.summary,
     topic: data.topic,
+    photo: data.photo ? { src: data.photo, alt: data.photoAlt } : undefined,
     body: content,
   };
 }

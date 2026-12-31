@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { FlightReplay } from "@/components/flight-replay";
 import { StabilityLab } from "@/components/stability-lab";
-import { Label, PageHeader } from "@/components/ui";
+import { Label, PageHeader, TextLink } from "@/components/ui";
 import { lessons } from "@/lib/lessons";
 
 export const metadata: Metadata = {
   title: "Engineering",
-  description: "An interactive stability model of JD-1, and what rocketry teaches me about security work.",
+  description: "An interactive stability model and a simulated flight of JD-1, and what rocketry teaches me about security work.",
 };
 
 export default function EngineeringPage() {
   return (
     <>
       <PageHeader title="Engineering">
-        What keeps JD-1 pointing forward, and seven habits I want to bring back to security work.
+        What keeps JD-1 pointing forward, how high it should go, and seven habits I want to bring back to security work.
       </PageHeader>
 
       <section aria-labelledby="lab-title" className="pb-24 md:pb-32">
@@ -30,7 +31,31 @@ export default function EngineeringPage() {
             <p className="max-w-prose">
               At the starting settings the weight and balance match the CAD model. When you move a slider, the change in weight
               is my estimate. Glue and paint aren&apos;t included, and they can move the real balance point back by about 15 mm. Use
-              this to learn, and check a real rocket on a scale.
+              this to learn, then weigh and balance the real rocket.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="flight" aria-labelledby="flight-title" className="band bg-navy">
+        <div className="wrap">
+          <Label>Simulated flight</Label>
+          <h2 id="flight-title" className="mt-5 max-w-3xl text-heading">
+            Fly it on paper first
+          </h2>
+          <p className="mt-6 mb-10 max-w-2xl text-lg">
+            On the E16-4 the parachute charge should fire just before the highest point, when JD-1 has almost stopped. The{" "}
+            <span className="whitespace-nowrap">F15-4</span> goes about 90 m higher.
+          </p>
+          <FlightReplay />
+          <div className="mt-10 grid gap-x-16 gap-y-6 md:grid-cols-2">
+            <p className="max-w-prose">
+              JD-1 hasn&apos;t flown, so this is a simulation, played at double speed. The thrust comes from{" "}
+              <TextLink href="https://www.thrustcurve.org/motors/Estes/E16">measured motor data on ThrustCurve</TextLink>.
+            </p>
+            <p className="max-w-prose">
+              It assumes no wind, a straight climb and a drag coefficient of 0.65, which is my guess. Real heights will
+              differ, and they go in the build log.
             </p>
           </div>
         </div>
@@ -40,7 +65,7 @@ export default function EngineeringPage() {
         <div className="wrap">
           <h2 className="max-w-4xl text-heading">What JD-1 teaches me about security</h2>
           <p className="mt-6 max-w-2xl text-lg text-soft-light">
-            I do my best security work alongside other teams, when I know how a decision of mine changes their day. Doing a small version of the work myself helps with that. These seven habits come from designing JD-1 and planning its flights.
+            These seven habits come from designing JD-1 and planning its flights. Each one is matched to security work.
           </p>
           <ol className="mt-14 border-t border-rule-light">
             {lessons.map(({ title, rocket, security }) => (

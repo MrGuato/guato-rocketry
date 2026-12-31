@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Label, PageHeader, TextLink } from "@/components/ui";
+import { ButtonLink, Label, PageHeader, TextLink } from "@/components/ui";
 import { site } from "@/lib/site";
 import bottleImage from "@/public/images/jdn-1b.webp";
 
@@ -40,7 +40,7 @@ const bottleSteps = [
 
 const roles = [
   { who: "He does", jobs: ["Picks colors and names", "Holds the ruler and reads the number", "Counts down out loud", "Watches for the parachute and points at it"] },
-  { who: "I do", jobs: ["Anything with a knife, epoxy or hot plastic", "Motors and starters, which stay locked away", "The safety key, which stays in my pocket", "Walking out to the pad"] },
+  { who: "I do", jobs: ["Anything with a knife, epoxy or hot plastic", "Motors and starters, which stay locked away", "The safety key, which stays in my pocket until the countdown", "Walking out to the pad"] },
 ];
 
 export default function StemPage() {
@@ -127,6 +127,9 @@ export default function StemPage() {
             light, the key comes out and we wait a full minute. The <TextLink href={site.safetyCode}>NAR safety code</TextLink>{" "}
             has the complete rules.
           </p>
+          <div className="mt-8">
+            <ButtonLink href="/checklist">Open the launch checklist</ButtonLink>
+          </div>
         </div>
       </section>
     </>

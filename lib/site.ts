@@ -15,4 +15,5 @@ export const navigation = [
   { href: "/engineering", label: "Engineering" },
   { href: "/stem", label: "STEM" },
   { href: "/log", label: "Build log" },
+  { href: "/about", label: "About" },
 ];
