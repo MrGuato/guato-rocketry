@@ -1,3 +1,5 @@
+import type { PartId } from "./rocket-scene";
+
 export type GateStatus = "done" | "next" | "later";
 
 export type Gate = { title: string; detail: string; status: GateStatus };
@@ -9,9 +11,14 @@ export const gates: Gate[] = [
     status: "done",
   },
   {
+    title: "Launch JD+N-1B",
+    detail: "Build the vinegar bottle rocket with my son and launch it outside.",
+    status: "next",
+  },
+  {
     title: "Fly JD+N-1",
     detail: "Build it from a gift-wrap tube and foam board, then fly it two or three times on a B6-2.",
-    status: "next",
+    status: "later",
   },
   {
     title: "Print and build JD-1",
@@ -20,7 +27,7 @@ export const gates: Gate[] = [
   },
   {
     title: "Weigh it and balance it",
-    detail: "Under 475 g with the E16-4 fitted, and balancing no more than 619 mm from the nose tip.",
+    detail: "It has to weigh under 475 g with the E16-4 fitted and balance no more than 619 mm from the nose tip.",
     status: "later",
   },
   {
@@ -56,6 +63,7 @@ export const jd1Specs: Spec[] = [
 ];
 
 export type Part = {
+  id: PartId;
   name: string;
   material: string;
   job: string;
@@ -63,13 +71,13 @@ export type Part = {
 };
 
 export const jd1Parts: Part[] = [
-  { name: "Retainer cap", material: "Printed PETG", job: "Screws on by hand and stops the motor from sliding out.", position: 2.6 },
-  { name: "Motor", material: "Bought, 29 mm", job: "An E16-4 first, then an F15-4. The 4 is the delay in seconds before the parachute charge.", position: 8.6 },
-  { name: "Four fins", material: "Printed PETG", job: "Printed flat so a hard landing should bend the plastic along its strands, not split its layers.", position: 16.1 },
-  { name: "Tail can", material: "Printed PETG", job: "Holds the fins, the motor tube and the thrust ring that takes the motor's push.", position: 21 },
-  { name: "Body tubes", material: "Cardboard, bought", job: "Two tubes joined with a coupler to give 640 mm of airframe.", position: 53 },
-  { name: "Parachute", material: "Nylon, bought", job: "610 mm across, on 3 m of Kevlar cord tied around the motor tube.", position: 80.5 },
-  { name: "Nose cone", material: "Printed PETG", job: "Solid at the tip. That weight helps keep the rocket pointing forward.", position: 92.5 },
+  { id: "nose", name: "Nose cone", material: "Printed PETG", job: "Solid at the tip. That weight helps keep the rocket pointing forward.", position: 92.5 },
+  { id: "chute", name: "Parachute", material: "Nylon, bought", job: "610 mm across, on 3 m of Kevlar cord tied around the motor tube.", position: 80.5 },
+  { id: "tube", name: "Body tubes", material: "Cardboard, bought", job: "Two tubes joined with a coupler to give 640 mm of airframe.", position: 53 },
+  { id: "tail", name: "Tail can", material: "Printed PETG", job: "Holds the fins, the motor tube and the thrust ring that takes the motor's push.", position: 21 },
+  { id: "fins", name: "Four fins", material: "Printed PETG", job: "Printed flat so a hard landing should bend the plastic along its strands, not split its layers.", position: 16.1 },
+  { id: "motor", name: "Motor", material: "Bought, 29 mm", job: "An E16-4 first, then an F15-4. The 4 is the delay in seconds between burnout and the parachute charge.", position: 8.6 },
+  { id: "cap", name: "Retainer cap", material: "Printed PETG", job: "Screws on by hand and stops the motor from sliding out.", position: 2.6 },
 ];
 
 export type Motor = {

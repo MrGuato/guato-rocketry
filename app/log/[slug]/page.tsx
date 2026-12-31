@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
@@ -33,6 +34,17 @@ export default async function LogEntryPage({ params }: Props) {
       <div className="bg-paper text-ink">
         <div className="wrap py-16 md:py-24">
           <div className="article max-w-[42rem]">
+            {entry.photo && (
+              <Image
+                src={entry.photo.src}
+                alt={entry.photo.alt}
+                width={1344}
+                height={1008}
+                sizes="(min-width: 48rem) 42rem, 100vw"
+                className="aspect-[4/3] w-full object-cover"
+                priority
+              />
+            )}
             <Markdown>{entry.body}</Markdown>
           </div>
           <p className="mt-16 border-t border-rule-light pt-6">

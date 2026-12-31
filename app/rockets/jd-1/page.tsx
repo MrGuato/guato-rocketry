@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ExplodedView } from "@/components/exploded-view";
 import { MotorComparison } from "@/components/motor-comparison";
+import { PartViewer } from "@/components/part-viewer";
 import { SpecList } from "@/components/spec-list";
-import { Label, PageHeader, TextLink } from "@/components/ui";
-import { jd1Loads, jd1Parts, jd1Specs, launchLimits } from "@/lib/program";
+import { ButtonLink, Label, PageHeader, TextLink } from "@/components/ui";
+import { jd1Loads, jd1Specs, launchLimits } from "@/lib/program";
 import { site } from "@/lib/site";
 import sideImage from "@/public/images/jd-1-side.webp";
 import noseImage from "@/public/images/nose-section.webp";
@@ -37,17 +37,7 @@ export default function Jd1Page() {
         <div className="wrap">
           <Label>Parts</Label>
           <h2 className="mt-5 mb-12 max-w-3xl text-heading">What each part is there to do</h2>
-          <ExplodedView numbered />
-          <ol className="mt-14 border-t border-rule-light">
-            {jd1Parts.map(({ name, material, job }, index) => (
-              <li key={name} className="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 border-b border-rule-light py-5 md:grid-cols-12 md:gap-x-8">
-                <span className="font-mono text-label md:pt-1.5">{index + 1}</span>
-                <h3 className="text-title font-medium md:col-span-4">{name}</h3>
-                <p className="col-start-2 text-soft-light md:col-span-2 md:col-start-auto md:pt-1">{material}</p>
-                <p className="col-start-2 max-w-prose md:col-span-5 md:col-start-auto md:pt-1">{job}</p>
-              </li>
-            ))}
-          </ol>
+          <PartViewer />
         </div>
       </section>
 
@@ -113,6 +103,11 @@ export default function Jd1Page() {
           </div>
           <div className="lg:col-span-7">
             <MotorComparison />
+            <div className="mt-10">
+              <ButtonLink href="/engineering#flight" tone="dark">
+                Play both simulated flights
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>
@@ -122,7 +117,7 @@ export default function Jd1Page() {
           <Label>Launch limits</Label>
           <h2 className="mt-5 max-w-3xl text-heading">Decided now, so I don&apos;t argue with myself on the field</h2>
           <p className="mt-6 max-w-2xl text-lg">
-            JD-1 will weigh about a pound and leave the rod at only about 10.5 m/s, so most of my limits are tighter than the{" "}
+            JD-1 will weigh about a pound and leave the rod at only 10.5 to 11.5 m/s, so most of my limits are tighter than the{" "}
             <TextLink href={site.safetyCode}>NAR model rocket safety code</TextLink> requires.
           </p>
           <table className="mt-12 w-full text-left">
@@ -143,6 +138,9 @@ export default function Jd1Page() {
               ))}
             </tbody>
           </table>
+          <div className="mt-10">
+            <ButtonLink href="/checklist">Open the launch checklist</ButtonLink>
+          </div>
         </div>
       </section>
     </>

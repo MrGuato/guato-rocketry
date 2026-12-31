@@ -23,6 +23,11 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
+              <Link href="/checklist" className="inline-block py-1.5 underline-offset-4 hover:underline">
+                Launch checklist
+              </Link>
+            </li>
+            <li>
               <a href={site.github} className="inline-block py-1.5 underline-offset-4 hover:underline">
                 GitHub
               </a>

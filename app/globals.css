@@ -122,6 +122,127 @@
   }
 }
 
+@layer components {
+  .take-apart-stage {
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+    overflow: clip;
+  }
+
+  .take-apart-frame {
+    position: relative;
+    height: 76svh;
+    min-height: 30rem;
+    margin-top: 2.5rem;
+  }
+
+  .take-apart-rocket {
+    container-type: inline-size;
+    position: absolute;
+    top: 50%;
+    left: calc(50% - 3rem);
+    width: max(72svh, 29rem);
+    aspect-ratio: 1530 / 280;
+    transform: translate(-50%, -50%) rotate(-90deg);
+
+    & img {
+      position: absolute;
+      max-width: none;
+      height: auto;
+      transform: translate(
+        calc((var(--start) + var(--along) * var(--spread)) * 1cqw),
+        calc(var(--across) * var(--spread) * 1cqw)
+      );
+    }
+  }
+
+  .take-apart-names {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    opacity: calc((var(--spread) - 0.8) * 5);
+
+    & li {
+      position: absolute;
+      top: calc(100% + 1.25rem);
+      left: calc(var(--position) * 1%);
+      width: 0;
+      height: 0;
+    }
+    & span {
+      position: absolute;
+      white-space: nowrap;
+      transform-origin: 0 0;
+      transform: rotate(90deg) translateY(-50%);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .take-apart-frame {
+      height: auto;
+      min-height: 0;
+      margin-top: 0;
+      padding: 5.5rem clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .take-apart-rocket {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 100%;
+      max-width: min(100rem, 230svh);
+      margin-inline: auto;
+      transform: none;
+    }
+
+    .take-apart-names {
+      & li {
+        top: calc(100% + 1.25rem);
+      }
+      & li[data-above="true"] {
+        top: -2.25rem;
+      }
+      & span {
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+    .take-apart {
+      height: 240svh;
+    }
+
+    .take-apart-stage {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100svh;
+      padding-block: 2.5rem;
+    }
+
+    .take-apart-frame {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+    .take-apart-stage {
+      justify-content: flex-start;
+    }
+
+    .take-apart-frame {
+      flex: 1;
+      height: auto;
+      margin-top: 1rem;
+    }
+
+    .take-apart-rocket {
+      width: 62svh;
+    }
+  }
+}
+
 @utility article {
   font-size: 1.0625rem;
   line-height: 1.65;
