@@ -5,6 +5,8 @@ topic: Design
 summary: Printed fins are heavy and sit at the back. The nose has to make up for it.
 ---
 
+I'm learning this as I go, with AI models helping on the CAD and the math. Here is what I understand so far.
+
 A rocket needs to balance ahead of the point where the air pushes on it. If it doesn't, it can turn around in flight.
 
 Printing makes that harder. The fins, tail can and motor all sit at the back, so the first fix is weight at the front. JD-1's nose cone is hollow for the first 70 mm above its base, then solid to the tip.
